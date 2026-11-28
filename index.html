@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVER DOWN! — Cinematic NOC Operator Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="src/styles/environment.css" />
+  <link rel="stylesheet" href="src/styles/interfaces.css" />
+  <link rel="stylesheet" href="src/styles/animations.css" />
+</head>
+<body>
+  <div id="app-root" class="cockpit-shell">
+    <!-- Interactive Three.js 3D Over-the-Shoulder NOC Environment Canvas -->
+    <div id="webgl-scene-container" class="webgl-scene-container" aria-label="3D NOC Operator Environment"></div>
+
+    <!-- Subtle Ambient Room Scanlines & Dust Vignette -->
+    <div class="hardware-texture" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         LAYER 1 (DEEP BACKGROUND): SERVER DATA CENTER HALL & RACK AISLES
+    ==================================================================== -->
+    <div class="datacenter-hall" aria-hidden="true">
+      <div class="dc-ceiling-lights">
+        <span class="dc-light-beam"></span>
+        <span class="dc-light-beam"></span>
+        <span class="dc-light-beam"></span>
+      </div>
+      <div class="dc-rack-row">
+        <!-- Rack 01 -->
+        <div class="dc-server-cabinet">
+          <div class="dc-cab-header">RACK-A01 // CORE</div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-a"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+        </div>
+        <!-- Rack 02 -->
+        <div class="dc-server-cabinet">
+          <div class="dc-cab-header">RACK-A02 // SAN-DB</div>
+          <div class="dc-blade-bay"><span class="dc-led led-b"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-a"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-b"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+        </div>
+        <!-- Glass Observation Window Pillar -->
+        <div class="dc-window-mullion"></div>
+        <!-- Rack 03 -->
+        <div class="dc-server-cabinet">
+          <div class="dc-cab-header">RACK-B01 // DPI-FW</div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-r"></span><span class="dc-led led-a"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-b"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+        </div>
+        <!-- Rack 04 -->
+        <div class="dc-server-cabinet">
+          <div class="dc-cab-header">RACK-B02 // UPS-GRID</div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-b"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-a"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-b"></span><span class="dc-blade-grill"></span></div>
+          <div class="dc-blade-bay"><span class="dc-led led-g"></span><span class="dc-led led-g"></span><span class="dc-blade-grill"></span></div>
+        </div>
+      </div>
+      <!-- Overhead Wall-Mounted Global Status Beam -->
+      <div class="noc-wall-transom"></div>
+    </div>
+
+    <!-- Critical Panic Emergency Room Siren Lighting -->
+    <div id="panic-vignette" class="panic-vignette hidden" aria-hidden="true"></div>
+
+    <!-- Short Circuit Blackout Overlay (1.5s) -->
+    <div id="shortcircuit-overlay" class="shortcircuit-overlay hidden" aria-hidden="true">
+      <div class="shortcircuit-banner">
+        <svg class="icon-svg icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>SHORT CIRCUIT // VOLTAGE SPIKE DETECTED ON PATCH MATRIX</span>
+      </div>
+    </div>
+
+    <!-- Power Outage Flashlight Mask + Genset Alert -->
+    <div id="power-outage-layer" class="power-outage-layer hidden">
+      <div class="outage-alert-hud">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>PRIMARY GRID FAILURE — LOCATE &amp; ENGAGE AUXILIARY GENSET BREAKER IN OVERHEAD BAR</span>
+      </div>
+    </div>
+
+    <!-- Hacker Intrusion & Virus Outbreak Banner + Encryption Progress Bar -->
+    <div id="hacker-banner" class="hacker-banner hidden" role="alert">
+      <div class="hacker-banner-top">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2a7 7 0 0 0-7 7v3a5 5 0 0 0 3 4.58V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.42A5 5 0 0 0 19 12V9a7 7 0 0 0-7-7z"></path>
+          <circle cx="9.5" cy="10.5" r="1.2"></circle>
+          <circle cx="14.5" cy="10.5" r="1.2"></circle>
+          <line x1="10" y1="18" x2="10" y2="21"></line>
+          <line x1="14" y1="18" x2="14" y2="21"></line>
+        </svg>
+        <span class="hacker-alert-title">[CRITICAL] INTRUSION VECTOR DETECTED // ISOLATE MALWARE PROCESSES</span>
+        <span id="hacker-nodes-remaining" class="hacker-nodes-badge">VECTORS: 5</span>
+      </div>
+      <div class="hacker-encryption-row">
+        <span class="encryption-label">CLUSTER ENCRYPTION:</span>
+        <div class="encryption-track">
+          <div id="hacker-encryption-fill" class="encryption-fill" style="width: 0%;"></div>
+        </div>
+        <span id="hacker-encryption-pct" class="encryption-pct">0%</span>
+      </div>
+    </div>
+
+    <!-- Interactive Virus Nodes Spawn Layer (Click to Purge) -->
+    <div id="virus-outbreak-layer" class="virus-outbreak-layer" aria-live="assertive"></div>
+
+    <!-- ===================================================================
+         A. OVERHEAD NOC WALL TELEMETRY BAR (GLOBAL OPERATIONS HEADER)
+    ==================================================================== -->
+    <header class="top-hud" role="banner">
+      <div class="hud-left">
+        <div class="brand-badge">
+          <svg class="icon-svg brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="3" width="20" height="6" rx="1"></rect>
+            <rect x="2" y="15" width="20" height="6" rx="1"></rect>
+            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            <line x1="10" y1="6" x2="18" y2="6"></line>
+            <line x1="10" y1="18" x2="18" y2="18"></line>
+          </svg>
+          <div class="brand-titles">
+            <span class="rack-code">NOC-STATION-04 // OVER-SHOULDER CAM</span>
+            <h1 class="game-title">SERVER DOWN!</h1>
+          </div>
+        </div>
+
+        <div class="hud-divider"></div>
+
+        <div class="level-status-box">
+          <div class="led-group">
+            <span id="hud-main-led" class="led-lamp led-green"></span>
+            <span id="hud-phase-badge" class="phase-tag">OP: ON-DUTY</span>
+            <span id="hud-incident-count" class="incident-counter-pill">INCIDENTS: 0</span>
+            <button id="btn-cam-view" class="cam-view-chip" type="button" title="Toggle 3D Camera Desk Overview">3D CAM: FOCUS</button>
+          </div>
+          <div id="hud-level-name" class="level-title-text">LVL 01 // INITIALIZATION</div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="uptime-container">
+          <div class="uptime-header">
+            <span class="uptime-label">OVERALL SERVER HEALTH // <span id="hud-sim-summary" class="sim-inline-telemetry">NET:100% | LOAD:30% | SEC:LOW</span></span>
+            <span id="hud-health-text" class="uptime-value">100.0%</span>
+          </div>
+          <div class="uptime-track">
+            <div id="hud-health-bar" class="uptime-fill" style="width: 100%;"></div>
+            <div class="uptime-grid-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="timer-display-box">
+          <span class="timer-caption">OP SHIFT CLOCK</span>
+          <div id="hud-timer" class="timer-digits">01:00</div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="metric-box">
+          <span class="metric-label">PWR RESERVE</span>
+          <span id="hud-energy" class="metric-value">100%</span>
+        </div>
+
+        <div class="metric-box">
+          <span class="metric-label">OP SCORE</span>
+          <span id="hud-score" class="metric-value">000000</span>
+        </div>
+
+        <div class="metric-box combo-box">
+          <span class="metric-label">EFF MULT</span>
+          <span id="hud-combo" class="metric-value combo-val">x1</span>
+        </div>
+
+        <!-- Emergency Genset Breaker Dock -->
+        <div id="genset-hud-dock" class="genset-dock">
+          <button id="btn-genset-breaker" class="btn-genset" type="button" title="Auxiliary Power Grid Breaker">
+            <span id="genset-led" class="led-lamp led-green"></span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+            <span class="genset-text">GRID: <strong id="genset-state-label">ONLINE</strong></span>
+          </button>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-emergency-repair" class="btn-hardware" type="button" title="Emergency Integrity Stabilization [+18% Health / -22% Power] [E]">
+            <span>REPAIR [E:3]</span>
+          </button>
+
+          <button id="btn-pause" class="btn-hardware" type="button" title="Pause / Resume Operations [P]">
+            <span>[P]</span>
+          </button>
+
+          <button id="btn-mute" class="btn-hardware btn-icon-only" type="button" title="Toggle Audio Telemetry [M]" aria-label="Toggle Audio">
+            <svg id="icon-audio-on" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-audio-off" class="icon-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button id="btn-quick-restart" class="btn-hardware" type="button" title="Reset Shift [R]">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>[R]</span>
+          </button>
+
+          <button id="btn-open-menu" class="btn-hardware" type="button" title="Operations Console Menu">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>MISSIONS</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         LAYER 2 (MIDGROUND): 3D CURVED MULTI-MONITOR OPERATOR WORKSTATION
+         Only the active left wing module and active right wing module are
+         rendered on the side monitors; clicking any monitor brings it to
+         primary operator focus.
+    ==================================================================== -->
+    <main class="workstation-stage" role="main">
+      <!-- Pop-up System Alert Overlay Layer -->
+      <div id="popup-layer" class="popup-layer" aria-live="polite"></div>
+
+      <div id="monitor-rig" class="monitor-rig" data-focused-wing="center">
+        <!-- ===============================================================
+             LEFT WING MONITOR (Switches between [1] PATCH BAY & [2] THERMAL)
+        ================================================================ -->
+        <div id="monitor-wing-left" class="monitor-unit monitor-wing-left" data-wing="left">
+          <div class="monitor-bezel">
+            <div class="monitor-top-tabs">
+              <span class="mon-id-tag">AUX-DISPLAY // L-01</span>
+              <div class="mon-kvm-tabs" role="tablist" aria-label="Left Monitor Channel">
+                <button id="tab-mon-cables" class="mon-tab-btn active-tab" type="button" data-module="cables">
+                  <span id="tab-dot-cables" class="tab-alert-dot"></span>
+                  <span>[1] PATCH MATRIX</span>
+                </button>
+                <button id="tab-mon-thermal" class="mon-tab-btn" type="button" data-module="thermal">
+                  <span id="tab-dot-thermal" class="tab-alert-dot"></span>
+                  <span>[2] THERMAL &amp; PWR</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="monitor-screen-viewport">
+              <!-- MODULE 01: LIVE NETWORK & PATCH MATRIX -->
+              <section id="panel-cables" class="rack-panel panel-cables" aria-labelledby="title-cables">
+                <span class="screw screw-tl" aria-hidden="true"></span>
+                <span class="screw screw-tr" aria-hidden="true"></span>
+                <span class="screw screw-bl" aria-hidden="true"></span>
+                <span class="screw screw-br" aria-hidden="true"></span>
+
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span id="led-cables" class="led-lamp led-green"></span>
+                    <svg class="icon-svg panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                    <h2 id="title-cables" class="panel-title">01 // LIVE NETWORK &amp; PATCH MATRIX</h2>
+                  </div>
+                  <span id="badge-cables" class="panel-status-badge status-ok">4/4 INTERFACED</span>
+                </div>
+
+                <div class="panel-body patch-bay-body">
+                  <div class="net-telemetry-strip">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">IN / OUT TRAFFIC</span>
+                      <strong id="net-traffic-rate" class="net-stat-val">4.8 / 4.7 Gbps</strong>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">LATENCY</span>
+                      <strong id="net-latency-val" class="net-stat-val">12 ms</strong>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">STABILITY</span>
+                      <strong id="net-stability-val" class="net-stat-val">100%</strong>
+                    </div>
+                    <div class="net-sparkline-box" title="Live Network Throughput Waveform">
+                      <svg class="sparkline-svg" viewBox="0 0 110 24" preserveAspectRatio="none">
+                        <polyline id="net-sparkline-poly" class="sparkline-line spark-cyan" points="0,12 20,10 40,13 60,9 80,11 110,10" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="patch-instructions">
+                    <span id="patch-rule-banner">RULE: MATCH PORT PROTOCOL &amp; PRIORITY // REPAIRS: UNLIMITED</span>
+                  </div>
+
+                  <div id="patch-bay-stage" class="patch-bay-stage">
+                    <div id="cable-sources" class="socket-column socket-col-left"></div>
+                    <svg id="cable-svg" class="cable-svg" viewBox="0 0 320 224" preserveAspectRatio="none">
+                      <defs>
+                        <filter id="spark-glow" x="-20%" y="-20%" width="140%" height="140%">
+                          <feGaussianBlur stdDeviation="1.5" result="blur" />
+                          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                      </defs>
+                      <g id="cable-paths-layer"></g>
+                      <path id="cable-drag-line" class="cable-drag-line hidden" d="M 0 0 C 80 0, 240 0, 320 0" />
+                      <g id="cable-sparks-layer"></g>
+                    </svg>
+                    <div id="cable-targets" class="socket-column socket-col-right"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- MODULE 02: SERVER HEALTH & THERMAL TELEMETRY (Hidden when Module 01 is active on Left Monitor) -->
+              <section id="panel-thermal" class="rack-panel panel-thermal hidden" aria-labelledby="title-thermal">
+                <span class="screw screw-tl" aria-hidden="true"></span>
+                <span class="screw screw-tr" aria-hidden="true"></span>
+                <span class="screw screw-bl" aria-hidden="true"></span>
+                <span class="screw screw-br" aria-hidden="true"></span>
+
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span id="led-thermal" class="led-lamp led-green"></span>
+                    <svg class="icon-svg panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                    </svg>
+                    <h2 id="title-thermal" class="panel-title">02 // SERVER HEALTH &amp; THERMAL TELEMETRY</h2>
+                  </div>
+                  <span id="badge-thermal" class="panel-status-badge status-ok">NOMINAL</span>
+                </div>
+
+                <div class="panel-body thermal-body">
+                  <div class="thermal-gauges">
+                    <div class="temp-readout-card">
+                      <div class="temp-card-top">
+                        <span class="temp-label">CPU CORE DIE TEMP</span>
+                        <svg class="sparkline-svg sparkline-mini" viewBox="0 0 70 18" preserveAspectRatio="none">
+                          <polyline id="temp-sparkline-poly" class="sparkline-line spark-amber" points="0,14 18,13 36,12 54,13 70,12" />
+                        </svg>
+                      </div>
+                      <div id="thermal-temp-digits" class="temp-digits">38.0°C</div>
+                      <div class="temp-sub">THROTTLE LIMIT: 80.0°C</div>
+                    </div>
+
+                    <div class="server-metrics-stack">
+                      <div class="srv-metric-row">
+                        <div class="srv-metric-head">
+                          <span>CPU WORKLOAD</span>
+                          <strong id="srv-cpu-text">30%</strong>
+                        </div>
+                        <div class="srv-mini-track">
+                          <div id="srv-cpu-bar" class="srv-mini-fill fill-cyan" style="width: 30%;"></div>
+                        </div>
+                      </div>
+                      <div class="srv-metric-row">
+                        <div class="srv-metric-head">
+                          <span>MEM ALLOCATION</span>
+                          <strong id="srv-mem-text">42%</strong>
+                        </div>
+                        <div class="srv-mini-track">
+                          <div id="srv-mem-bar" class="srv-mini-fill fill-cyan" style="width: 42%;"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="temp-bar-wrapper">
+                      <div class="temp-bar-scale">
+                        <span>100°C</span>
+                        <span class="scale-crit">80°C</span>
+                        <span>60°C</span>
+                        <span>35°C</span>
+                      </div>
+                      <div id="thermal-bar-track" class="temp-bar-track">
+                        <div class="temp-danger-zone"></div>
+                        <div id="thermal-bar-fill" class="temp-bar-fill" style="height: 10%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="fan-control-zone">
+                    <div id="fan-housing" class="fan-housing">
+                      <svg id="fan-rotor-svg" class="fan-rotor-svg" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="56" fill="none" stroke="#263244" stroke-width="3" />
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="#1A2330" stroke-width="1" stroke-dasharray="6 4" />
+                        <g id="fan-blades-group">
+                          <path d="M60 60 C48 28, 32 18, 60 10 C75 10, 74 34, 60 60 Z" fill="#38BDF8" fill-opacity="0.78" stroke="#E6EDF3" stroke-width="1.2" />
+                          <path d="M60 60 C92 48, 102 32, 110 60 C110 75, 86 74, 60 60 Z" fill="#38BDF8" fill-opacity="0.78" stroke="#E6EDF3" stroke-width="1.2" />
+                          <path d="M60 60 C72 92, 88 102, 60 110 C45 110, 46 86, 60 60 Z" fill="#38BDF8" fill-opacity="0.78" stroke="#E6EDF3" stroke-width="1.2" />
+                          <path d="M60 60 C28 72, 18 88, 10 60 C10 45, 34 46, 60 60 Z" fill="#38BDF8" fill-opacity="0.78" stroke="#E6EDF3" stroke-width="1.2" />
+                        </g>
+                        <circle cx="60" cy="60" r="14" fill="#131922" stroke="#8B949E" stroke-width="2" />
+                        <circle cx="60" cy="60" r="5" fill="#38BDF8" />
+                      </svg>
+
+                      <div id="fan-jammed-banner" class="fan-jammed-banner hidden">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>TURBINE FAULT! WAIT 0.8s OR ENGAGE OVERRIDE</span>
+                        <button id="btn-fan-unjam" class="btn-unjam-lever" type="button">
+                          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                          </svg>
+                          <span>OVERRIDE JAM</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="fan-actions">
+                      <div class="rpm-readout">
+                        <span>COOLING PROFILE:</span>
+                        <div id="cooling-mode-group" class="cooling-mode-group" role="group" aria-label="Cooling Power Level">
+                          <button class="btn-micro cooling-mode-btn" type="button" data-cool-mode="OFF">OFF</button>
+                          <button class="btn-micro cooling-mode-btn" type="button" data-cool-mode="ECO">ECO</button>
+                          <button class="btn-micro cooling-mode-btn active-mode" type="button" data-cool-mode="MOD">MOD</button>
+                          <button class="btn-micro cooling-mode-btn" type="button" data-cool-mode="MAX">MAX</button>
+                        </div>
+                      </div>
+                      <div class="rpm-readout">
+                        <span>ROTOR / CPU EFF:</span>
+                        <strong id="thermal-rpm-text">2400 RPM // 100% EFF</strong>
+                      </div>
+                      <button id="btn-fan-pulse" class="btn-tactile-fan" type="button">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                        </svg>
+                        <span>CRYOGENIC SURGE [-4% PWR] [SPACE]</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="monitor-chin">
+              <span class="mon-brand">SYNCMASTER // NOC-24L</span>
+              <span class="mon-power-led"></span>
+            </div>
+          </div>
+          <div class="monitor-stand-neck"></div>
+        </div>
+
+        <!-- ===============================================================
+             CENTER PRIMARY MONITOR ([3] INFRASTRUCTURE TOPOLOGY & PIPELINE)
+        ================================================================ -->
+        <div id="monitor-wing-center" class="monitor-unit monitor-wing-center monitor-focused" data-wing="center">
+          <div class="monitor-bezel monitor-bezel-primary">
+            <div class="monitor-top-tabs">
+              <span class="mon-id-tag">PRIMARY-DISPLAY // C-00 [ULTRAWIDE TOPOLOGY]</span>
+              <div class="mon-kvm-tabs">
+                <button id="tab-mon-flowchart" class="mon-tab-btn active-tab" type="button" data-module="flowchart">
+                  <span id="tab-dot-flowchart" class="tab-alert-dot"></span>
+                  <span>[3] INFRASTRUCTURE TOPOLOGY &amp; DATA PIPELINE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="monitor-screen-viewport">
+              <section id="panel-flowchart" class="rack-panel panel-flowchart" aria-labelledby="title-flowchart">
+                <span class="screw screw-tl" aria-hidden="true"></span>
+                <span class="screw screw-tr" aria-hidden="true"></span>
+                <span class="screw screw-bl" aria-hidden="true"></span>
+                <span class="screw screw-br" aria-hidden="true"></span>
+
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span id="led-flowchart" class="led-lamp led-green"></span>
+                    <svg class="icon-svg panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                      <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+                      <rect x="9" y="15" width="6" height="6" rx="1"></rect>
+                      <path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"></path>
+                      <line x1="12" y1="13" x2="12" y2="15"></line>
+                    </svg>
+                    <h2 id="title-flowchart" class="panel-title">03 // INFRASTRUCTURE TOPOLOGY &amp; DATA PIPELINE</h2>
+                  </div>
+                  <div class="flowchart-meta">
+                    <span id="flowchart-packet-stat" class="telemetry-chip">OK: 0 | QUAR: 0</span>
+                    <span id="badge-flowchart" class="panel-status-badge status-ok">TOPOLOGY NOMINAL</span>
+                  </div>
+                </div>
+
+                <div class="panel-body flowchart-body">
+                  <div class="infra-nodes-ribbon">
+                    <div id="infra-pill-gw" class="infra-node-pill node-online">
+                      <span class="node-dot"></span>
+                      <span>EDGE-GW01</span>
+                    </div>
+                    <div id="infra-pill-fw" class="infra-node-pill node-online">
+                      <span class="node-dot"></span>
+                      <span>DPI-FIREWALL</span>
+                    </div>
+                    <div id="infra-pill-core" class="infra-node-pill node-online">
+                      <span class="node-dot"></span>
+                      <span>CORE-ROUTER</span>
+                    </div>
+                    <div id="infra-pill-app" class="infra-node-pill node-online">
+                      <span class="node-dot"></span>
+                      <span>APP-CLUSTER</span>
+                    </div>
+                    <div id="infra-pill-db" class="infra-node-pill node-online">
+                      <span class="node-dot"></span>
+                      <span>DB-REPLICA</span>
+                    </div>
+                  </div>
+
+                  <div class="flowchart-toolbar">
+                    <span class="toolbar-hint">CLICK SEVERED DATA LINKS TO RESTORE // CLICK [CORE ROUTER] DIAMOND TO SWITCH ROUTING / QUARANTINE</span>
+                    <span id="flowchart-mode-tag" class="mode-pill">MODE: CRC VALIDATION + QUARANTINE</span>
+                  </div>
+
+                  <div class="flowchart-canvas-wrap crt-monitor-screen">
+                    <div class="crt-scanlines" aria-hidden="true"></div>
+                    <div class="crt-vignette" aria-hidden="true"></div>
+                    <svg id="flowchart-svg" class="flowchart-svg" viewBox="0 0 540 560" preserveAspectRatio="xMidYMid meet">
+                      <defs>
+                        <pattern id="pipeline-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#182230" stroke-width="0.8" />
+                        </pattern>
+                        <marker id="arrow-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E" />
+                        </marker>
+                        <marker id="arrow-broken" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444" />
+                        </marker>
+                        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                        </marker>
+                      </defs>
+
+                      <rect x="0" y="0" width="540" height="560" fill="url(#pipeline-grid)" />
+                      <g id="fc-edges-layer"></g>
+                      <g id="fc-nodes-layer"></g>
+                      <g id="fc-packets-layer"></g>
+                      <g id="fc-alerts-layer"></g>
+                    </svg>
+                  </div>
+
+                  <div class="flowchart-footer">
+                    <div class="fc-legend-item">
+                      <span class="legend-dot dot-blue"></span>
+                      <span>VERIFIED TRAFFIC</span>
+                    </div>
+                    <div class="fc-legend-item">
+                      <span class="legend-dot dot-green"></span>
+                      <span>ACTIVE TRUNK</span>
+                    </div>
+                    <div class="fc-legend-item">
+                      <span class="legend-dot dot-red"></span>
+                      <span>ANOMALY / SEVERED LINK (CLICK TO ISOLATE)</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="monitor-chin">
+              <span class="mon-brand">ULTRASHARP // NOC-38W CURVED</span>
+              <span class="mon-power-led"></span>
+            </div>
+          </div>
+          <div class="monitor-stand-neck"></div>
+        </div>
+
+        <!-- ===============================================================
+             RIGHT WING MONITOR (Switches between [4] LOGIC & [5] SOC CLI)
+        ================================================================ -->
+        <div id="monitor-wing-right" class="monitor-unit monitor-wing-right" data-wing="right">
+          <div class="monitor-bezel">
+            <div class="monitor-top-tabs">
+              <span class="mon-id-tag">AUX-DISPLAY // R-02</span>
+              <div class="mon-kvm-tabs" role="tablist" aria-label="Right Monitor Channel">
+                <button id="tab-mon-algo" class="mon-tab-btn active-tab" type="button" data-module="algo">
+                  <span id="tab-dot-algo" class="tab-alert-dot"></span>
+                  <span>[4] LOGIC PATCHER</span>
+                </button>
+                <button id="tab-mon-terminal" class="mon-tab-btn" type="button" data-module="terminal">
+                  <span id="tab-dot-terminal" class="tab-alert-dot"></span>
+                  <span>[5] SOC CONSOLE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="monitor-screen-viewport">
+              <!-- MODULE 04: INCIDENT DIAGNOSTICS & LOGIC PATCHER -->
+              <section id="panel-algo" class="rack-panel panel-algo" aria-labelledby="title-algo">
+                <span class="screw screw-tl" aria-hidden="true"></span>
+                <span class="screw screw-tr" aria-hidden="true"></span>
+                <span class="screw screw-bl" aria-hidden="true"></span>
+                <span class="screw screw-br" aria-hidden="true"></span>
+
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span id="led-algo" class="led-lamp led-green"></span>
+                    <svg class="icon-svg panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <h2 id="title-algo" class="panel-title">04 // INCIDENT DIAGNOSTICS &amp; LOGIC PATCHER</h2>
+                  </div>
+                  <span id="badge-algo" class="panel-status-badge status-ok">STANDBY</span>
+                </div>
+
+                <div class="panel-body algo-body">
+                  <div id="algo-lock-overlay" class="module-lock-overlay hidden">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>AUTOMATED KERNEL RECOVERY ACTIVE</span>
+                  </div>
+
+                  <div id="algo-freeze-overlay" class="module-freeze-overlay hidden">
+                    <svg class="icon-svg icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                      <line x1="12" y1="9" x2="12" y2="13"></line>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>UNSAFE INSTRUCTION FAULT // KERNEL LOCKED (2.0s) + THERMAL SPIKE</span>
+                  </div>
+
+                  <div class="algo-task-bar">
+                    <div class="algo-task-info">
+                      <span class="algo-label">INCIDENT TICKET:</span>
+                      <strong id="algo-task-name" class="algo-task-title">NO ACTIVE INCIDENT</strong>
+                    </div>
+                    <button id="btn-algo-reset" class="btn-micro" type="button" title="Clear Patch Buffer">RESET</button>
+                  </div>
+
+                  <div id="algo-slots-container" class="algo-slots-grid" role="list" aria-label="Algorithm sequence slots">
+                    <div class="algo-slot" data-slot-index="0">
+                      <span class="slot-num">PATCH 01</span>
+                      <div class="slot-content">SELECT INSTRUCTION</div>
+                    </div>
+                    <div class="algo-slot" data-slot-index="1">
+                      <span class="slot-num">PATCH 02</span>
+                      <div class="slot-content">SELECT INSTRUCTION</div>
+                    </div>
+                    <div class="algo-slot" data-slot-index="2">
+                      <span class="slot-num">PATCH 03</span>
+                      <div class="slot-content">SELECT INSTRUCTION</div>
+                    </div>
+                  </div>
+
+                  <div class="algo-pool-header">
+                    <span>DIAGNOSTIC REMEDIATION CANDIDATES (REJECT CORRUPTED ROUTINE):</span>
+                  </div>
+                  <div id="algo-pool-container" class="algo-pool-grid"></div>
+                </div>
+              </section>
+
+              <!-- MODULE 05: SOC FIREWALL & OPERATOR CONSOLE (Hidden when Module 04 is active on Right Monitor) -->
+              <section id="panel-terminal" class="rack-panel panel-terminal hidden" aria-labelledby="title-terminal">
+                <span class="screw screw-tl" aria-hidden="true"></span>
+                <span class="screw screw-tr" aria-hidden="true"></span>
+                <span class="screw screw-bl" aria-hidden="true"></span>
+                <span class="screw screw-br" aria-hidden="true"></span>
+
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span id="led-terminal" class="led-lamp led-green"></span>
+                    <svg class="icon-svg panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <polyline points="4 17 10 11 4 5"></polyline>
+                      <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <h2 id="title-terminal" class="panel-title">05 // SOC FIREWALL &amp; OPERATOR CONSOLE</h2>
+                  </div>
+                  <span id="badge-terminal" class="panel-status-badge status-ok">DPI ARMED</span>
+                </div>
+
+                <div class="panel-body terminal-body">
+                  <div id="terminal-lock-overlay" class="module-lock-overlay hidden">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>AUTONOMOUS DPI FILTERING ACTIVE IN TIER I</span>
+                  </div>
+
+                  <div class="terminal-screen crt-monitor-screen">
+                    <div class="crt-scanlines" aria-hidden="true"></div>
+                    <div class="crt-vignette" aria-hidden="true"></div>
+
+                    <div class="soc-telemetry-bar">
+                      <span>THREAT INDEX: <strong id="soc-threat-val">0%</strong></span>
+                      <span>MITIGATED: <strong id="soc-blocked-val">0</strong></span>
+                      <span>FALSE POS: <strong id="soc-fp-val">0</strong></span>
+                    </div>
+
+                    <div id="terminal-log-lines" class="terminal-log-lines">
+                      <div class="term-line">[SOC] DPI FIREWALL LISTENING ON PORT 443 (POLICY: STD)...</div>
+                      <div class="term-line">[SOC] INSPECT PACKET HEADER: TYPE COMMAND OR SELECT [ALLOW / DROP]</div>
+                    </div>
+
+                    <div id="terminal-threat-box" class="terminal-threat-box">
+                      <div class="threat-header">
+                        <span id="threat-status-label">NO ACTIVE INTRUSION</span>
+                        <span id="threat-timer-text" class="threat-countdown">--</span>
+                      </div>
+
+                      <div id="terminal-target-word" class="terminal-target-word">
+                        <span class="idle-word">AWAITING PACKET SIGNATURE</span>
+                      </div>
+
+                      <div class="terminal-prompt-bar">
+                        <span class="prompt-prefix">noc-op@cluster04:~#</span>
+                        <span id="terminal-typed-buffer" class="typed-buffer"></span>
+                        <span class="cursor-block" aria-hidden="true"></span>
+                        <div class="ddos-action-btns">
+                          <button id="btn-ddos-allow" class="btn-micro" type="button" title="Allow Legitimate Traffic">ALLOW</button>
+                          <button id="btn-ddos-drop" class="btn-micro" type="button" title="Drop Malicious Packet">DROP</button>
+                          <button id="btn-ddos-rule" class="btn-micro" type="button" title="Cycle Firewall Policy">RULE:STD</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="monitor-chin">
+              <span class="mon-brand">SYNCMASTER // NOC-24R</span>
+              <span class="mon-power-led"></span>
+            </div>
+          </div>
+          <div class="monitor-stand-neck"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         LAYER 3 (FOREGROUND): PHYSICAL OPERATOR DESK, KVM SWITCHER,
+         ILLUMINATED MECHANICAL KEYBOARD, MOUSE & OVER-THE-SHOULDER SILHOUETTE
+    ==================================================================== -->
+    <footer class="operator-desk-surface" role="contentinfo">
+      <!-- Over-the-Shoulder Operator Silhouette (Left Shoulder, Headset & Forearm) -->
+      <div class="operator-silhouette" aria-hidden="true">
+        <svg class="operator-svg" viewBox="0 0 260 180" preserveAspectRatio="none">
+          <!-- Operator Head & Headset Silhouette -->
+          <path d="M 10 30 C 35 5, 85 12, 95 55 C 102 80, 92 105, 85 118 L 135 142 C 165 156, 175 170, 180 180 L 0 180 Z" fill="#06080C" stroke="#182232" stroke-width="1.5" />
+          <!-- Headset Earcup & Boom Mic Rim Light -->
+          <circle cx="78" cy="58" r="14" fill="#0B1018" stroke="#38BDF8" stroke-width="1.2" opacity="0.65" />
+          <path d="M 88 64 Q 112 72 116 66" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.7" />
+          <circle cx="117" cy="66" r="2.2" fill="#22C55E" />
+        </svg>
+      </div>
+
+      <!-- Left Desk Prop: Security ID Badge & Hardware KVM Display Switcher -->
+      <div class="desk-left-equipment">
+        <div class="operator-id-card" aria-hidden="true">
+          <div class="id-card-stripe"></div>
+          <div class="id-card-text">
+            <span>BINUS NOC // CLEARANCE L5</span>
+            <strong>OP-ID: 04-ALPHA</strong>
+          </div>
+        </div>
+
+        <div class="kvm-deck-box" role="toolbar" aria-label="KVM Display Switcher">
+          <span class="kvm-deck-label">KVM CHANNEL</span>
+          <button id="kvm-btn-1" class="kvm-key active-kvm" type="button" data-module="cables" title="Left Monitor: Patch Matrix [Key 1]">
+            <span id="kvm-led-cables" class="kvm-led"></span>
+            <span>1:PATCH</span>
+          </button>
+          <button id="kvm-btn-2" class="kvm-key" type="button" data-module="thermal" title="Left Monitor: Thermal & Power [Key 2]">
+            <span id="kvm-led-thermal" class="kvm-led"></span>
+            <span>2:THERM</span>
+          </button>
+          <button id="kvm-btn-3" class="kvm-key active-kvm" type="button" data-module="flowchart" title="Center Monitor: Infrastructure Topology [Key 3]">
+            <span id="kvm-led-flowchart" class="kvm-led"></span>
+            <span>3:TOPO</span>
+          </button>
+          <button id="kvm-btn-4" class="kvm-key active-kvm" type="button" data-module="algo" title="Right Monitor: Logic Patcher [Key 4]">
+            <span id="kvm-led-algo" class="kvm-led"></span>
+            <span>4:LOGIC</span>
+          </button>
+          <button id="kvm-btn-5" class="kvm-key" type="button" data-module="terminal" title="Right Monitor: SOC Firewall CLI [Key 5]">
+            <span id="kvm-led-terminal" class="kvm-led"></span>
+            <span>5:SOC</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Desk Console: Integrated Telemetry Stream + Backlit Mechanical Keyboard -->
+      <div class="desk-center-console">
+        <div class="desk-telemetry-bar">
+          <div class="ticker-tag">
+            <span id="ticker-led" class="led-lamp led-green"></span>
+            <span>NOC-LOG //</span>
+          </div>
+          <div id="status-ticker-feed" class="ticker-feed" aria-live="polite">
+            <span class="ticker-entry ticker-info">[BOOT] NOC WORKSTATION INITIALIZED — SELECT MISSION BRIEFING TO BEGIN</span>
+          </div>
+          <div id="incident-queue-pills" class="incident-queue-pills" aria-label="Active Infrastructure Incidents"></div>
+        </div>
+
+        <!-- Perspective Mechanical Keyboard & Optical Mouse on Desk Mat -->
+        <div class="desk-peripherals-mat" aria-hidden="true">
+          <div class="mech-keyboard">
+            <div class="kb-row">
+              <span class="kb-key kb-accent">ESC</span>
+              <span class="kb-key" data-kb="1">1</span>
+              <span class="kb-key" data-kb="2">2</span>
+              <span class="kb-key" data-kb="3">3</span>
+              <span class="kb-key" data-kb="4">4</span>
+              <span class="kb-key" data-kb="5">5</span>
+              <span class="kb-key">Q</span>
+              <span class="kb-key">W</span>
+              <span class="kb-key" data-kb="E">E</span>
+              <span class="kb-key" data-kb="R">R</span>
+              <span class="kb-key">T</span>
+              <span class="kb-key">Y</span>
+              <span class="kb-key">U</span>
+              <span class="kb-key">I</span>
+              <span class="kb-key">O</span>
+              <span class="kb-key" data-kb="P">P</span>
+            </div>
+            <div class="kb-row">
+              <span class="kb-key kb-wide">TAB</span>
+              <span class="kb-key">A</span>
+              <span class="kb-key">S</span>
+              <span class="kb-key">D</span>
+              <span class="kb-key">F</span>
+              <span class="kb-key">G</span>
+              <span class="kb-key">H</span>
+              <span class="kb-key">J</span>
+              <span class="kb-key">K</span>
+              <span class="kb-key">L</span>
+              <span class="kb-key kb-enter">ENTER</span>
+            </div>
+            <div class="kb-row">
+              <span class="kb-key kb-wide">SHIFT</span>
+              <span class="kb-key">Z</span>
+              <span class="kb-key">X</span>
+              <span class="kb-key">C</span>
+              <span class="kb-key kb-space">SPACE // CRYOGENIC SURGE</span>
+              <span class="kb-key">M</span>
+              <span class="kb-key kb-wide">CTRL</span>
+            </div>
+          </div>
+
+          <div class="optical-mouse">
+            <div class="mouse-wheel"></div>
+            <div class="mouse-led"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Desk Equipment: Hardware Shortcut Legend & Emergency Panic Button -->
+      <div class="desk-right-equipment">
+        <div class="ticker-shortcuts">
+          <span><strong>[1-5]</strong> SWITCH MONITOR</span>
+          <span><strong>[SPACE]</strong> SURGE COOL</span>
+          <span><strong>[E]</strong> REPAIR (+18%)</span>
+          <span><strong>[P]</strong> PAUSE | <strong>[R]</strong> RESET</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         MODAL 1: NOC MISSION BRIEFING & OPERATOR LEADERBOARD
+    ==================================================================== -->
+    <div id="modal-menu" class="modal-backdrop">
+      <div class="modal-frame" role="dialog" aria-modal="true" aria-labelledby="menu-heading">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <div class="modal-header">
+          <div class="modal-brand">
+            <svg class="icon-svg icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="8" rx="1"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="1"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              <line x1="10" y1="6" x2="18" y2="6"></line>
+              <line x1="10" y1="18" x2="18" y2="18"></line>
+            </svg>
+            <div>
+              <div class="modal-kicker">NETWORK OPERATIONS CENTER // CRITICAL INFRASTRUCTURE SIMULATOR</div>
+              <h2 id="menu-heading" class="modal-title">SERVER DOWN! — NOC OPERATOR WORKSTATION</h2>
+            </div>
+          </div>
+          <div class="modal-spec-chip">60s SHIFT // 3-MONITOR KVM RIG</div>
+        </div>
+
+        <div class="modal-grid">
+          <div class="menu-col-levels">
+            <h3 class="section-heading">SELECT INFRASTRUCTURE OPERATION MISSION</h3>
+            <div class="level-cards-list">
+              <button class="level-select-card" type="button" data-level="1">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">LEVEL 01 // INITIALIZATION</span>
+                  <span class="lvl-diff diff-low">TIER I</span>
+                </div>
+                <div class="lvl-name">INITIALIZATION &amp; BASIC ROUTING</div>
+                <div class="lvl-desc">Establish baseline patch routing, manage CPU thermal profiles, and verify clean packet throughput.</div>
+              </button>
+
+              <button class="level-select-card" type="button" data-level="2">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">LEVEL 02 // NETWORK INSTABILITY</span>
+                  <span class="lvl-diff diff-med">TIER II</span>
+                </div>
+                <div class="lvl-name">NETWORK INSTABILITY &amp; WORKLOAD</div>
+                <div class="lvl-desc">Diagnose misconfigured patch routes, handle rising CPU workload, and patch multi-condition kernel faults.</div>
+              </button>
+
+              <button class="level-select-card" type="button" data-level="3">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">LEVEL 03 // SECURITY BREACH</span>
+                  <span class="lvl-diff diff-high">TIER III</span>
+                </div>
+                <div class="lvl-name">SECURITY BREACH &amp; TRAFFIC FILTERING</div>
+                <div class="lvl-desc">Prioritize critical links, inspect suspicious vs legitimate traffic, and isolate corrupt packets in quarantine.</div>
+              </button>
+
+              <button class="level-select-card" type="button" data-level="4">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">LEVEL 04 // CRITICAL OVERLOAD</span>
+                  <span class="lvl-diff diff-chaos">TIER IV</span>
+                </div>
+                <div class="lvl-name">CRITICAL OVERLOAD &amp; POWER RESERVE</div>
+                <div class="lvl-desc">Restricted ports, limited splice budget (12), balance power reserves against cooling, and survive grid blackouts.</div>
+              </button>
+
+              <button class="level-select-card" type="button" data-level="5">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">LEVEL 05 // TOTAL SYSTEM FAILURE</span>
+                  <span class="lvl-diff diff-chaos">TIER V</span>
+                </div>
+                <div class="lvl-name">TOTAL SYSTEM FAILURE RECOVERY</div>
+                <div class="lvl-desc">Emergency shift takeover: recover a degraded server cluster across all 5 subsystems before cascading collapse.</div>
+              </button>
+
+              <button class="level-select-card level-card-endless" type="button" data-level="endless">
+                <div class="lvl-card-top">
+                  <span class="lvl-code">ENDLESS OVERCLOCK // INFINITE</span>
+                  <span class="lvl-diff diff-endless">SURVIVAL</span>
+                </div>
+                <div class="lvl-name">ENDLESS INFRASTRUCTURE MELTDOWN</div>
+                <div class="lvl-desc">All operational subsystems &amp; malware outbreaks active. Continuous escalation for NOC Operator Ranking.</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-col-side">
+            <div class="leaderboard-panel">
+              <div class="lb-header">
+                <h3 class="section-heading">TOP 5 NOC ENGINEERS (LOCAL REGISTRY)</h3>
+                <button id="btn-clear-lb" class="btn-micro" type="button" title="Reset Registry">RESET</button>
+              </div>
+              <table class="lb-table" aria-label="Top 5 Local Leaderboard">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>ENGINEER</th>
+                    <th>MISSION</th>
+                    <th>SCORE</th>
+                    <th>MULT</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="manual-panel">
+              <h3 class="section-heading">3-MONITOR KVM WORKSTATION CONTROLS</h3>
+              <ul class="manual-list">
+                <li><strong>LEFT MONITOR <code>[1 / 2]</code>:</strong> Switch between <strong>01 PATCH MATRIX</strong> and <strong>02 THERMAL &amp; POWER</strong> via monitor tabs, KVM buttons, or keys <code>1</code> / <code>2</code>.</li>
+                <li><strong>CENTER MONITOR <code>[3]</code>:</strong> Primary Ultrawide <strong>03 INFRASTRUCTURE TOPOLOGY</strong>. Reconnect trunks and route corrupt red packets to <code>QUARANTINE</code>.</li>
+                <li><strong>RIGHT MONITOR <code>[4 / 5]</code>:</strong> Switch between <strong>04 LOGIC PATCHER</strong> and <strong>05 SOC CONSOLE</strong> via monitor tabs, KVM buttons, or keys <code>4</code> / <code>5</code>.</li>
+                <li><strong>EMERGENCY RECOVERY <code>[E]</code>:</strong> Restores <code>+18%</code> Server Health using <code>22%</code> Power Reserve.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 2: POST-MORTEM INCIDENT REPORT / SHIFT DEBRIEF
+    ==================================================================== -->
+    <div id="modal-gameover" class="modal-backdrop hidden">
+      <div class="modal-frame modal-frame-compact" role="dialog" aria-modal="true" aria-labelledby="gameover-heading">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <div class="modal-header">
+          <div class="modal-brand">
+            <span id="end-status-led" class="led-lamp led-red"></span>
+            <div>
+              <div id="gameover-kicker" class="modal-kicker">INCIDENT DEBRIEF // POST-MORTEM</div>
+              <h2 id="gameover-heading" class="modal-title">SERVER DOWN — KERNEL PANIC</h2>
+            </div>
+          </div>
+          <span id="gameover-mode-badge" class="modal-spec-chip">LVL 01</span>
+        </div>
+
+        <p id="gameover-subtitle" class="gameover-subtitle">
+          Critical thermal and packet loss thresholds exceeded before shift completion.
+        </p>
+
+        <div class="stats-summary-grid">
+          <div class="stat-tile">
+            <span class="stat-tile-label">OP SCORE</span>
+            <strong id="end-stat-score" class="stat-tile-value">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">PEAK MULT</span>
+            <strong id="end-stat-combo" class="stat-tile-value">x1</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">INCIDENTS FIXED</span>
+            <strong id="end-stat-fixed" class="stat-tile-value">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">SHIFT UPTIME</span>
+            <strong id="end-stat-time" class="stat-tile-value">00:00</strong>
+          </div>
+        </div>
+
+        <form id="form-save-score" class="save-score-form" autocomplete="off">
+          <label for="input-operator-name" class="form-label">REGISTER ENGINEER CALLSIGN (MAX 10 CHARS):</label>
+          <div class="form-row">
+            <input
+              id="input-operator-name"
+              class="input-hardware"
+              type="text"
+              maxlength="10"
+              placeholder="NOC_ENG01"
+              required
+            />
+            <button id="btn-submit-score" class="btn-hardware btn-primary" type="submit">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>COMMIT LOG</span>
+            </button>
+          </div>
+          <div id="save-score-feedback" class="save-feedback hidden">CALLSIGN COMMITTED TO LOCAL REGISTRY.</div>
+        </form>
+
+        <div class="gameover-actions">
+          <button id="btn-end-restart" class="btn-hardware btn-primary" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>RETRY SHIFT [R]</span>
+          </button>
+
+          <button id="btn-end-next" class="btn-hardware btn-accent hidden" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>NEXT MISSION</span>
+          </button>
+
+          <button id="btn-end-menu" class="btn-hardware" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>MISSION CONSOLE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

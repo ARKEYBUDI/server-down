@@ -1,0 +1,25 @@
+/* ============================================================================
+   src/styles/interfaces.css
+   Interactive Monitor Interface Overlay & Camera View Switcher Styles
+============================================================================ */
+
+.cam-view-chip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--blue-data);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.12s ease, transform 0.05s ease;
+}
+
+.cam-view-chip:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.cam-view-chip:active {
+  transform: translateY(1px);
+}

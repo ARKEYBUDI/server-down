@@ -1,0 +1,116 @@
+/* Readable, flat NOC dashboard skin. Keep the game's existing controls and panels. */
+.cockpit-shell {
+  grid-template-rows: 7.5vh minmax(0, 1fr) 6vh;
+  background: #080c12;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(20, 54, 80, .18), transparent 55%),
+    linear-gradient(180deg, #0a1018, #070a0f 70%);
+}
+
+.webgl-scene-container { opacity: .12; pointer-events: none; }
+.hardware-texture { opacity: .12; }
+.datacenter-hall { opacity: .12 !important; }
+
+.top-hud { min-height: 54px; }
+.workstation-stage {
+  height: auto;
+  min-height: 0;
+  padding: 8px 12px;
+  perspective: none;
+}
+.monitor-rig {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.28fr) minmax(0, 1.06fr);
+  gap: 10px;
+  transform: none;
+}
+.monitor-wing-left,
+.monitor-wing-center,
+.monitor-wing-right,
+.monitor-wing-left.monitor-focused,
+.monitor-wing-center.monitor-focused,
+.monitor-wing-right.monitor-focused {
+  transform: none;
+  filter: none;
+}
+.monitor-bezel {
+  border: 1px solid #34445b;
+  border-radius: 5px;
+  padding: 4px;
+  gap: 0;
+  background: #0c121b;
+  box-shadow: 0 10px 28px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.035);
+}
+.monitor-top-tabs,
+.monitor-chin,
+.monitor-stand-neck,
+.operator-silhouette,
+.desk-left-equipment,
+.desk-peripherals-mat,
+.desk-right-equipment { display: none !important; }
+.monitor-screen-viewport {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+#monitor-wing-center .monitor-screen-viewport { display: flex; }
+.monitor-screen-viewport > .rack-panel {
+  min-height: 0;
+  height: auto;
+  flex: 1 1 0;
+  border: 1px solid #34445b;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.rack-panel { background: rgba(12,18,27,.97); }
+.panel-header {
+  min-height: 36px;
+  height: auto;
+  padding: 6px 10px;
+  background: linear-gradient(90deg, #182333, #121b28);
+  border-bottom: 1px solid #2b3d52;
+}
+.panel-title { font-size: 12px; letter-spacing: .035em; }
+.panel-status-badge { font-size: 10px; }
+.panel-body { padding: 8px 10px; }
+.mon-kvm-tabs { display: none; }
+
+.operator-desk-surface {
+  height: auto;
+  min-height: 0;
+  padding: 5px 12px;
+  display: block;
+  background: #090e15;
+  border-top: 1px solid #29394c;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.28);
+}
+.desk-center-console { width: 100%; }
+.desk-telemetry-bar {
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid #26374a;
+  border-radius: 3px;
+  background: #0b111a;
+}
+.ticker-feed { font-size: 11px; }
+
+@media (max-width: 1100px) {
+  .cockpit-shell { grid-template-rows: 62px minmax(0, 1fr) 42px; height: auto; min-height: 100vh; }
+  .workstation-stage { overflow: auto; }
+  .monitor-rig { grid-template-columns: minmax(280px, 1fr) minmax(340px, 1.15fr); grid-template-rows: minmax(500px, 1fr) minmax(500px, 1fr); }
+  #monitor-wing-center { grid-column: 2; grid-row: 1 / span 2; }
+  #monitor-wing-right { grid-column: 1; grid-row: 2; }
+  #monitor-wing-left { grid-column: 1; grid-row: 1; }
+  .operator-desk-surface { position: sticky; bottom: 0; }
+}
+@media (max-width: 720px) {
+  .cockpit-shell { display: block; overflow: auto; }
+  .top-hud { height: auto; min-height: 62px; }
+  .workstation-stage { height: auto; overflow: visible; }
+  .monitor-rig { display: flex; flex-direction: column; }
+  .monitor-unit { min-height: 480px; }
+  #monitor-wing-center { min-height: 620px; }
+  .operator-desk-surface { position: sticky; }
+}

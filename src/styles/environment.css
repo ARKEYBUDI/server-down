@@ -1,0 +1,28 @@
+/* ============================================================================
+   src/styles/environment.css
+   Three.js 3D WebGL Viewport Container & Over-the-Shoulder Camera Layering
+============================================================================ */
+
+.webgl-scene-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.webgl-scene-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Allow the Three.js 3D server hall and 3D operator workstation to show through */
+.cockpit-shell.webgl-active {
+  background: transparent;
+}
+
+.cockpit-shell.webgl-active .datacenter-hall {
+  opacity: 0.22;
+}
